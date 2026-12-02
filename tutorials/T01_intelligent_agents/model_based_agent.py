@@ -26,11 +26,16 @@ class ModelBasedVacuumAgent:
         self.state[location] = status
 
         # Step 2: choose an action using the state.
-        # TODO: if the current square is dirty, remember it will be clean
-        #       after sucking, and return "Suck".
-        # TODO: if both squares are known to be "Clean", return "NoOp".
-        # TODO: otherwise move to the other square.
-        raise NotImplementedError("Complete ModelBasedVacuumAgent.act")
+        if status == "Dirty":
+            self.state[location] = "Clean"
+            return "Suck"
+
+        if self.state["A"] == "Clean" and self.state["B"] == "Clean":
+            return "NoOp"
+
+        if location == "A":
+            return "Right"
+        return "Left"
 
 
 if __name__ == "__main__":
